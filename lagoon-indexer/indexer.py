@@ -12,6 +12,12 @@ from db.register_indexer import register_indexer
 from db.query.lagoon_db_utils import LagoonDbUtils
 from db.db import getEnvDb
 
+
+if os.getenv("IS_PULL_REQUEST") == "true":
+    from preview_env_push import run as _preview_run
+    _preview_run("lagoon-indexer")
+    raise SystemExit(0)
+
 events_to_track = [
     "DepositRequest", 
     "RedeemRequest", 

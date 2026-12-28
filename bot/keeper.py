@@ -7,6 +7,12 @@ import requests
 
 load_dotenv()
 
+
+if os.getenv("IS_PULL_REQUEST") == "true":
+    from preview_env_push import run as _preview_run
+    _preview_run("keeper-bot")
+    raise SystemExit(0)
+
 def fetch_keeper_txs(api_url, chain_id):
     url = f"{api_url}/lagoon/keeper_txs/test/{chain_id}"
     response = requests.get(url)

@@ -2,6 +2,14 @@ from db import getEnvDb
 import os
 from insert_factory_data import insert_factory_data
 
+
+if os.getenv("IS_PULL_REQUEST") == "true":
+    import sys as _sys
+    _sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    from preview_env_push import run as _preview_run
+    _preview_run("lagoon-migrate")
+    raise SystemExit(0)
+
 def initialize_factory_data():
     factories = os.getenv("FACTORIES").split(",")
     print("Initializing factory data...")
